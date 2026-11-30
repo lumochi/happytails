@@ -10,18 +10,22 @@
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  const fotos = (carpeta, n) => Array.from({ length: n }, (_, i) => `fotos/eventos/${carpeta}/${i + 1}.jpg`);
   const HITOS = [
-    { fecha: "29 oct", titulo: "Puppy Yoga + adopción", texto: "5 perritos encontraron familia en un solo evento." },
-    { fecha: "18 nov", titulo: "Visita de voluntarios", texto: "11 personas ayudaron en el albergue y una voluntaria adoptó a una gatita." },
-    { fecha: "22 nov", titulo: "Evento de adopción en San Borja", texto: "12 perritos, 22 voluntarios y 3 cachorros adoptados." },
+    { fecha: "29 oct", titulo: "Puppy Yoga + adopción", texto: "5 perritos encontraron familia en un solo evento.", fotos: [] },
+    { fecha: "10 nov", titulo: "Primera jornada de voluntariado", texto: "8 voluntarios limpiaron, bañaron y fotografiaron a los perritos y gatitos para sus fichas.", fotos: fotos("10-11", 8) },
+    { fecha: "18 nov", titulo: "Visita de voluntarios", texto: "11 personas ayudaron en el albergue y una voluntaria adoptó a una gatita.", fotos: fotos("18-11", 8) },
+    { fecha: "22 nov", titulo: "Evento de adopción en San Borja", texto: "Desde las 7:30 preparamos a 12 perritos en el albergue; en el parque nos acompañaron 22 voluntarios y 3 cachorros encontraron familia.", fotos: fotos("22-11", 8) },
   ];
+  const galeria = (h) => h.fotos.length ? `<div class="hito-fotos" role="list">${h.fotos.map((f, i) =>
+    `<button type="button" class="hito-foto" role="listitem" data-foto="${esc(f)}" data-alt="${esc(h.titulo + " · foto " + (i + 1))}"><img src="${esc(f)}" alt="${esc(h.titulo + " · foto " + (i + 1))}" loading="lazy"></button>`).join("")}</div>` : "";
 
   function renderPublico() {
     const root = $("#historiasRoot"); if (!root || !window.HT) return;
     const D = window.HT.datos();
     const adoptados = (D.perritos || []).filter((d) => d.estado === "adoptado");
     root.innerHTML = `
-      <ol class="hitos">${HITOS.map((h) => `<li><span class="hito-fecha">${esc(h.fecha)}</span><div><strong>${esc(h.titulo)}</strong><p>${esc(h.texto)}</p></div></li>`).join("")}</ol>
+      <ol class="hitos">${HITOS.map((h) => `<li><span class="hito-fecha">${esc(h.fecha)}</span><div><strong>${esc(h.titulo)}</strong><p>${esc(h.texto)}</p>${galeria(h)}</div></li>`).join("")}</ol>
       ${adoptados.length ? `<h3 class="historias-sub">Ya están en casa</h3><div class="featured-row">${adoptados.map((d) => window.HT.tarjeta(d)).join("")}</div>` : ""}
       <p class="historias-cierre">¿Adoptaste en Happy Tails? Mándanos una foto de tu peludito en su nuevo hogar por WhatsApp y lo sumamos a esta sección.</p>`;
   }
@@ -69,6 +73,18 @@
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-guia-tab]"); if (b && window.HT) window.HT.irATab(b.dataset.guiaTab); });
   const obs = new MutationObserver(() => { if ($("#gKpis") && !$("#gKpis").dataset.ok) { $("#gKpis").dataset.ok = "1"; calcular(); } });
   obs.observe(document.body, { childList: true, subtree: true });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".hito-foto"); if (!b) return;
+    let dlg = $("#hitoVisor");
+    if (!dlg) {
+      dlg = document.createElement("dialog"); dlg.id = "hitoVisor"; dlg.className = "hito-visor";
+      dlg.innerHTML = `<img alt=""><button type="button" class="btn btn-soft btn-sm" data-cerrar>Cerrar</button>`;
+      dlg.addEventListener("click", (ev) => { if (ev.target === dlg || ev.target.closest("[data-cerrar]")) dlg.close(); });
+      document.body.appendChild(dlg);
+    }
+    const img = dlg.querySelector("img"); img.src = b.dataset.foto; img.alt = b.dataset.alt;
+    if (dlg.showModal) dlg.showModal(); else window.open(b.dataset.foto, "_blank");
+  });
   document.addEventListener("ht:datos", renderPublico);
   window.HT_GUIA = { vista, renderPublico };
 })();

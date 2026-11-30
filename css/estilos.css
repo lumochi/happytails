@@ -728,3 +728,17 @@ textarea.reg-input { resize: vertical; min-height: 110px; }
 .guia-kpi small { color: var(--muted); }
 .guia-kpi.ok { background: var(--sage-soft); border-color: var(--sage); }
 .guia-kpi.bajo { background: var(--peach-soft, #FBE3D3); }
+
+/* Galerías de los eventos (Historias felices) */
+.hito-fotos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(120px, 160px); gap: 8px; overflow-x: auto; padding: 8px 2px 6px; scroll-snap-type: x mandatory; }
+.hito-foto { padding: 0; border: 0; background: none; border-radius: 10px; overflow: hidden; cursor: zoom-in; scroll-snap-align: start; aspect-ratio: 1 / 1; }
+.hito-foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+.hito-foto:hover img { transform: scale(1.04); }
+.hito-foto:focus-visible { outline: 3px solid var(--accent, #e8751a); outline-offset: 2px; }
+.hito-visor { border: 0; border-radius: 14px; padding: 10px; max-width: min(92vw, 900px); background: #fff; }
+.hito-visor::backdrop { background: rgba(0,0,0,.7); }
+.hito-visor img { display: block; max-width: 100%; max-height: 78vh; border-radius: 8px; margin: 0 auto 8px; }
+@media (prefers-reduced-motion: reduce) { .hito-foto img { transition: none; } }
+.hitos li > div { min-width: 0; }
+.hitos { grid-template-columns: minmax(0, 1fr); }
+.hitos li { min-width: 0; }
