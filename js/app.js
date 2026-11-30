@@ -382,7 +382,7 @@
   }
 
   /* ================= PANEL DE ADMINISTRACIÓN ================= */
-  const A = { abierto: false, tab: "registrar", editando: null, borrador: null, confirmar: null, filtro: "", ocupado: false };
+  const A = { abierto: false, tab: "guia", editando: null, borrador: null, confirmar: null, filtro: "", ocupado: false };
 
   function perritoVacio() {
     return { id: "", nombre: "", especie: "Perro", sexo: "", pesoKg: "", tamano: "", edad: "", etapa: "", raza: "", energia: "", rasgos: [],
@@ -408,7 +408,7 @@
   function renderAdmin() {
     if (!A.abierto) return;
     const loginNecesario = store.necesitaLogin && !store.sesion;
-    const tabs = [["registrar", "🐶 Nuevo peludito"], ["publicar", "📸 Publicar"], ["voluntariado", "🙋 Voluntariado"], ["perritos", "Perritos"], ["albergue", "Albergue y contacto"], ["stats", "Estadísticas"], ["donaciones", "Donaciones"], ["datos", "Datos y almacenamiento"]];
+    const tabs = [["guia", "📘 Guía rápida"], ["registrar", "🐶 Nuevo peludito"], ["publicar", "📸 Publicar"], ["voluntariado", "🙋 Voluntariado"], ["perritos", "Perritos"], ["albergue", "Albergue y contacto"], ["stats", "Estadísticas"], ["donaciones", "Donaciones"], ["datos", "Datos y almacenamiento"]];
     $("#adminRoot").innerHTML = `<div class="admin" role="dialog" aria-modal="true" aria-label="Panel de administración">
       <div class="admin-top"><div class="wrap"><span class="brand-mark" aria-hidden="true">${icon("i-paw")}</span><h2>Panel de administración</h2><span class="spacer"></span>
         ${store.necesitaLogin && store.sesion ? `<button class="btn btn-ghost btn-sm" data-a="logout">Cerrar sesión</button>` : ""}
@@ -423,6 +423,7 @@
   }
   function vistaTab() {
     const aviso = `<div class="note ${store.modo === "local" ? "" : "sage"}">${icon("i-info")}<span><strong>${{ artifact: "Base de datos compartida", supabase: "Supabase", local: "Modo local (limitado)", lectura: "Solo lectura" }[store.modo]}:</strong> ${esc(store.descripcion)}</span></div>`;
+    if (A.tab === "guia") return window.HT_GUIA ? window.HT_GUIA.vista() : "";
     if (A.tab === "registrar") return window.HT_REG ? window.HT_REG.vista() : "";
     if (A.tab === "publicar") return window.HT_PUB ? window.HT_PUB.vista() : "";
     if (A.tab === "voluntariado") return window.HT_VOL ? window.HT_VOL.vistaAdmin() : "";
