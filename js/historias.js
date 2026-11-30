@@ -13,7 +13,7 @@
   const HITOS = [
     { fecha: "29 oct", titulo: "Puppy Yoga + adopción", texto: "5 perritos encontraron familia en un solo evento." },
     { fecha: "18 nov", titulo: "Visita de voluntarios", texto: "11 personas ayudaron en el albergue y una voluntaria adoptó a una gatita." },
-    { fecha: "22 nov", titulo: "Evento de adopción en San Borja", texto: "12 perritos, 22 voluntarios y 2 cachorros adoptados." },
+    { fecha: "22 nov", titulo: "Evento de adopción en San Borja", texto: "12 perritos, 22 voluntarios y 3 cachorros adoptados." },
   ];
 
   function renderPublico() {
