@@ -7,7 +7,7 @@
 <meta name="description" content="Adopta a un perrito rescatado: catálogo, fichas médicas y formulario de interés.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap">
-<link rel="stylesheet" href="css/estilos.css?v=209ae566">
+<link rel="stylesheet" href="css/estilos.css?v=65a0258e">
 </head>
 <body>
 <a class="sr-only" href="#perritos">Saltar al catálogo</a>
@@ -15,31 +15,33 @@
 
 <header class="header" id="top">
   <div class="wrap">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de secciones" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="brand" href="#inicio" aria-label="Ir al inicio">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-paw"/></svg></span>
       <span style="min-width:0"><span class="brand-name" data-bind="nombre">Happy Tails</span><span class="brand-sub" data-bind="lema"></span></span>
     </a>
-    <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#perritos">Adopta</a>
-      <a href="#cita">Cita a ciegas</a>
-      <a href="#voluntariado">Voluntariado</a>
-      <a href="#novedades">Novedades</a>
-      <a href="#apadrina">Apadrina</a>
-      <a href="#dona">Dona</a>
-      <a href="#como-adoptar">Cómo adoptar</a>
-      <a href="#nosotros">Nosotros</a>
-      <a class="btn btn-primary cta-mobile" href="#perritos">Encuentra a tu compañero ideal</a>
-    </nav>
+    <span class="mod-actual" id="modActual" aria-live="polite"></span>
     <a class="btn btn-primary cta-header" href="#perritos"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-heart"/></svg>Encuentra a tu compañero ideal</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
   </div>
 </header>
+<div class="drawer-fondo" id="drawerFondo" hidden></div>
+<nav class="nav drawer" id="nav" aria-label="Secciones de la página">
+  <div class="drawer-cab"><strong>Secciones</strong><button class="drawer-cerrar" id="drawerCerrar" aria-label="Cerrar menú">✕</button></div>
+  <a href="#inicio" data-mod="inicio"><span aria-hidden="true">🏠</span><span>Inicio<small>Quiénes esperan un hogar</small></span></a>
+  <a href="#perritos" data-mod="adopta"><span aria-hidden="true">🐶</span><span>Adopta<small>Catálogo y cómo adoptar</small></span></a>
+  <a href="#cita" data-mod="cita"><span aria-hidden="true">💘</span><span>Cita a ciegas<small>Encuentra tu compañero ideal</small></span></a>
+  <a href="#historias" data-mod="eventos"><span aria-hidden="true">📸</span><span>Eventos y visitas<small>Jornadas de voluntarios y eventos de adopción</small></span></a>
+  <a href="#voluntariado" data-mod="voluntariado"><span aria-hidden="true">🙋</span><span>Voluntariado<small>Inscríbete a una jornada</small></span></a>
+  <a href="#apadrina" data-mod="ayuda"><span aria-hidden="true">💛</span><span>Apadrina y dona<small>Ayuda sin adoptar</small></span></a>
+  <a href="#nosotros" data-mod="nosotros"><span aria-hidden="true">📍</span><span>Nosotros<small>Contacto y ubicación</small></span></a>
+  <a class="btn btn-primary drawer-cta" href="#perritos">Encuentra a tu compañero ideal</a>
+</nav>
 
 <main>
   <!-- HERO -->
-  <section class="hero" id="inicio">
+  <section class="hero" id="inicio" data-mod="inicio">
     <div class="paws-decor" style="width:220px;height:220px;left:-40px;top:30px;transform:rotate(-20deg)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-paw"/></svg></div>
     <div class="wrap">
       <div class="hero-copy">
@@ -65,7 +67,7 @@
   </section>
 
   <!-- RECIÉN LLEGADOS (se muestra solo si hay perritos que llegaron hace poco) -->
-  <section class="section recien" id="recien" hidden>
+  <section class="section recien" id="recien" data-mod="inicio" hidden>
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-heart"/></svg>Recién llegados</span>
@@ -77,7 +79,7 @@
   </section>
 
   <!-- NOVEDADES (publicaciones de la dueña desde el panel: pestaña "📸 Publicar") -->
-  <section class="section novedades" id="novedades" hidden>
+  <section class="section novedades" id="novedades" data-mod="eventos" hidden>
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-heart"/></svg>Novedades del albergue</span>
@@ -89,7 +91,7 @@
   </section>
 
   <!-- DESTACADOS -->
-  <section class="section featured" id="destacados">
+  <section class="section featured" id="destacados" data-mod="inicio">
     <div class="wrap">
       <div class="featured-head">
         <div class="section-head">
@@ -104,7 +106,7 @@
   </section>
 
   <!-- IMPACTO -->
-  <section class="section impact" id="impacto">
+  <section class="section impact" id="impacto" data-mod="inicio">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-paw"/></svg>Nuestro impacto</span>
@@ -116,18 +118,19 @@
   </section>
 
   <!-- HISTORIAS FELICES -->
-  <section class="section historias" id="historias">
+  <section class="section historias" id="historias" data-mod="eventos">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-heart"/></svg>Historias felices</span>
-        <h2>Ellos ya encontraron familia</h2>
+        <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-camera"/></svg>Eventos y visitas</span>
+        <h2>Lo que hemos hecho por el albergue</h2>
+        <p>Visitas de voluntarios y eventos de adopción, con sus fotos y resultados.</p>
       </div>
       <div id="historiasRoot"></div>
     </div>
   </section>
 
   <!-- LO QUE CAMBIA CUANDO ADOPTAS -->
-  <section class="section sentir" id="sentir">
+  <section class="section sentir" id="sentir" data-mod="inicio">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-paw"/></svg>Lo que cambia cuando adoptas</span>
@@ -144,7 +147,7 @@
   </section>
 
   <!-- CATÁLOGO -->
-  <section class="section" id="perritos">
+  <section class="section" id="perritos" data-mod="adopta">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-paw"/></svg>Catálogo</span>
@@ -174,7 +177,7 @@
   </section>
 
   <!-- CITA A CIEGAS -->
-  <section class="section cita" id="cita">
+  <section class="section cita" id="cita" data-mod="cita">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-heart"/></svg>Cita a ciegas</span>
@@ -187,7 +190,7 @@
 
   <!-- APADRINA -->
   <!-- VOLUNTARIADO Y VISITAS (fechas y visitas se editan en el panel: pestaña "🙋 Voluntariado") -->
-  <section class="section voluntariado" id="voluntariado">
+  <section class="section voluntariado" id="voluntariado" data-mod="voluntariado">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-paw"/></svg>Voluntariado</span>
@@ -198,7 +201,7 @@
     </div>
   </section>
 
-  <section class="section apadrina" id="apadrina">
+  <section class="section apadrina" id="apadrina" data-mod="ayuda">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-heart"/></svg>Apadrinamiento</span>
@@ -210,7 +213,7 @@
   </section>
 
   <!-- DONA -->
-  <section class="section dona" id="dona">
+  <section class="section dona" id="dona" data-mod="ayuda">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-heart"/></svg>Donaciones</span>
@@ -222,7 +225,7 @@
   </section>
 
   <!-- CÓMO ADOPTAR -->
-  <section class="section adopt" id="como-adoptar">
+  <section class="section adopt" id="como-adoptar" data-mod="adopta">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-paw"/></svg>Adopción responsable</span>
@@ -266,7 +269,7 @@
   </section>
 
   <!-- SOBRE NOSOTROS -->
-  <section class="section about" id="nosotros">
+  <section class="section about" id="nosotros" data-mod="nosotros">
     <div class="wrap">
       <div class="about-mosaic" id="aboutMosaic" aria-hidden="true"></div>
       <div class="about-copy">
@@ -321,6 +324,7 @@
 <script src="js/registrar.js?v=237d99e7"></script>
 <script src="js/voluntarios.js?v=2eed1900"></script>
 <script src="js/publicaciones.js?v=f00d130d"></script>
-<script src="js/historias.js?v=2b9df225"></script>
+<script src="js/modulos.js?v=04dafb09"></script>
+<script src="js/historias.js?v=2828f661"></script>
 </body>
 </html>

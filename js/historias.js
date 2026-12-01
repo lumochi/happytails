@@ -12,10 +12,14 @@
 
   const fotos = (carpeta, n) => Array.from({ length: n }, (_, i) => `fotos/eventos/${carpeta}/${i + 1}.jpg`);
   const HITOS = [
-    { fecha: "29 oct", titulo: "Puppy Yoga + adopción", texto: "5 perritos encontraron familia en un solo evento.", fotos: [] },
-    { fecha: "10 nov", titulo: "Primera jornada de voluntariado", texto: "8 voluntarios limpiaron, bañaron y fotografiaron a los perritos y gatitos para sus fichas.", fotos: fotos("10-11", 8) },
-    { fecha: "18 nov", titulo: "Visita de voluntarios", texto: "11 personas ayudaron en el albergue y una voluntaria adoptó a una gatita.", fotos: fotos("18-11", 8) },
-    { fecha: "22 nov", titulo: "Evento de adopción en San Borja", texto: "Desde las 7:30 preparamos a 12 perritos en el albergue; en el parque nos acompañaron 22 voluntarios y 3 cachorros encontraron familia.", fotos: fotos("22-11", 8) },
+    { fecha: "29 oct", tipo: "aliado", etiqueta: "🧘 Evento con aliado", titulo: "Puppy Yoga + adopción", lugar: "San Isidro · evento conjunto en el que fuimos colaboradores",
+      datos: ["5 perritos adoptados"], texto: "Llevamos perritos del albergue a una sesión de Puppy Yoga organizada por un aliado. Cinco encontraron familia ese mismo día.", fotos: [] },
+    { fecha: "10 nov", tipo: "visita", etiqueta: "🙋 Visita de voluntarios", titulo: "Primera jornada de voluntariado", lugar: "Albergue · San Martín de Porres",
+      datos: ["8 voluntarios", "Fotos para las fichas"], texto: "Limpiamos, bañamos y fotografiamos a los perritos y gatitos para que tengan su ficha en esta página.", fotos: fotos("10-11", 8) },
+    { fecha: "18 nov", tipo: "visita", etiqueta: "🙋 Visita de voluntarios", titulo: "Visita de apoyo al albergue", lugar: "Albergue · San Martín de Porres",
+      datos: ["11 voluntarios", "1 gatita adoptada", "Donaciones"], texto: "Once personas ayudaron con la limpieza y el cuidado, trajeron donaciones y una voluntaria adoptó a una gatita.", fotos: fotos("18-11", 8) },
+    { fecha: "22 nov", tipo: "adopcion", etiqueta: "🏡 Evento de adopción", titulo: "Evento de adopción en San Borja", lugar: "Parque del Pentagonito · San Borja",
+      datos: ["12 perritos", "22 voluntarios", "3 cachorros adoptados"], texto: "Desde las 7:30 preparamos a los perritos en el albergue y los llevamos al parque en dos grupos. Tres cachorros encontraron familia.", fotos: fotos("22-11", 8) },
   ];
   const galeria = (h) => h.fotos.length ? `<div class="hito-fotos" role="list">${h.fotos.map((f, i) =>
     `<button type="button" class="hito-foto" role="listitem" data-foto="${esc(f)}" data-alt="${esc(h.titulo + " · foto " + (i + 1))}"><img src="${esc(f)}" alt="${esc(h.titulo + " · foto " + (i + 1))}" loading="lazy"></button>`).join("")}</div>` : "";
@@ -24,10 +28,19 @@
     const root = $("#historiasRoot"); if (!root || !window.HT) return;
     const D = window.HT.datos();
     const adoptados = (D.perritos || []).filter((d) => d.estado === "adoptado");
+    const evento = (h) => `<li><span class="hito-fecha">${esc(h.fecha)}</span><div>
+        <span class="evento-tipo ${esc(h.tipo)}">${esc(h.etiqueta)}</span>
+        <strong>${esc(h.titulo)}</strong><p class="evento-lugar">${esc(h.lugar)}</p>
+        <ul class="evento-datos">${h.datos.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p>${esc(h.texto)}</p>${galeria(h)}</div></li>`;
     root.innerHTML = `
-      <ol class="hitos">${HITOS.map((h) => `<li><span class="hito-fecha">${esc(h.fecha)}</span><div><strong>${esc(h.titulo)}</strong><p>${esc(h.texto)}</p>${galeria(h)}</div></li>`).join("")}</ol>
+      <ol class="hitos">${HITOS.slice().reverse().map(evento).join("")}
+        <li class="evento-proximo"><span class="hito-fecha">Próximo</span><div><span class="evento-tipo visita">🙋 Visita de voluntarios</span>
+          <strong>Jornada mensual en el albergue</strong><p class="evento-lugar">Albergue · San Martín de Porres · fecha por confirmar</p>
+          <p>¿Quieres ayudar? Inscríbete y te avisamos por WhatsApp cuando se confirme la fecha.</p>
+          <a class="btn btn-soft btn-sm" href="#voluntariado">Inscribirme como voluntario</a></div></li></ol>
       ${adoptados.length ? `<h3 class="historias-sub">Ya están en casa</h3><div class="featured-row">${adoptados.map((d) => window.HT.tarjeta(d)).join("")}</div>` : ""}
-      <p class="historias-cierre">¿Adoptaste en Happy Tails? Mándanos una foto de tu peludito en su nuevo hogar por WhatsApp y lo sumamos a esta sección.</p>`;
+      <p class="historias-cierre">¿Adoptaste en Happy Tails? Mándanos una foto de tu peludito en su nuevo hogar por WhatsApp y la sumamos a esta sección.</p>`;
   }
 
   function vista() {
@@ -38,7 +51,7 @@
     const pasos = [
       ["🐶", "Publicar un peludito nuevo", "Toma 2 o 3 fotos con buena luz, entra a “Nuevo peludito”, completa nombre, edad y vacunas, y pulsa Publicar.", "registrar"],
       ["💛", "Marcar una adopción", "En “Perritos”, busca al peludito y cambia su estado a “Adoptado”. Aparecerá solo en Historias felices.", "perritos"],
-      ["📸", "Contar qué pasó en el albergue", "En “Publicar”, sube una foto y una frase. Sale en Novedades de la página.", "publicar"],
+      ["📸", "Contar un evento o una visita", "En “Publicar”, sube una foto y una frase. Sale en el módulo Eventos y visitas (Novedades).", "publicar"],
       ["🙋", "Convocar una jornada", "En “Voluntariado”, agenda la fecha y comparte el enlace en el grupo de WhatsApp.", "voluntariado"],
     ];
     return `<div style="display:grid;gap:16px">
