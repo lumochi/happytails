@@ -19,7 +19,7 @@
     { fecha: "18 nov", tipo: "visita", etiqueta: "🙋 Visita de voluntarios", titulo: "Visita de apoyo al albergue", lugar: "Albergue · San Martín de Porres",
       datos: ["11 voluntarios", "1 gatita adoptada", "Donaciones"], texto: "Once personas ayudaron con la limpieza y el cuidado, trajeron donaciones y una voluntaria adoptó a una gatita.", fotos: fotos("18-11", 8) },
     { fecha: "22 nov", tipo: "adopcion", etiqueta: "🏡 Evento de adopción", titulo: "Evento de adopción en San Borja", lugar: "Parque del Pentagonito · San Borja",
-      datos: ["12 perritos", "22 voluntarios", "3 cachorros adoptados"], texto: "Desde las 7:30 preparamos a los perritos en el albergue y los llevamos al parque en dos grupos. Tres cachorros encontraron familia.", fotos: fotos("22-11", 8) },
+      datos: ["12 perritos", "22 voluntarios", "3 perritos adoptados"], texto: "Desde las 7:30 preparamos a los perritos en el albergue y los llevamos al parque en dos grupos. Tres perritos encontraron familia.", fotos: fotos("22-11", 8) },
   ];
   const galeria = (h) => h.fotos.length ? `<div class="hito-fotos" role="list">${h.fotos.map((f, i) =>
     `<button type="button" class="hito-foto" role="listitem" data-foto="${esc(f)}" data-alt="${esc(h.titulo + " · foto " + (i + 1))}"><img src="${esc(f)}" alt="${esc(h.titulo + " · foto " + (i + 1))}" loading="lazy"></button>`).join("")}</div>` : "";
