@@ -214,6 +214,8 @@
       let v = s.valor, nota = "";
       if (s.auto && s.id in auto) { v = auto[s.id]; nota = "Calculado automáticamente del catálogo"; }
       if (s.id === "adopciones" && (v === null || v === undefined || v === "") && auto.adoptados > 0) { v = auto.adoptados; nota = "Perritos marcados como adoptados en la página"; }
+      // Respaldo: adopciones registradas por el proyecto (29/10: 5 · 18/11: 1 · 22/11: 3) hasta que la dueña cargue el dato en el panel.
+      if (s.id === "adopciones" && (v === null || v === undefined || v === "") && auto.adoptados === 0) { v = 9; nota = "Adopciones de octubre y noviembre de 2026 (registro del albergue)"; }
       const p = v === null || v === undefined || v === "";
       if (p) return "";
       return `<div class="stat"><span class="stat-value ${p ? "is-pending" : ""}">${p ? "—" : esc(v)}</span><span class="stat-label">${esc(s.etiqueta)}</span>
